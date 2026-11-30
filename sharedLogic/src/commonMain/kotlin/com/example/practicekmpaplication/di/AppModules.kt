@@ -13,4 +13,5 @@ val appModules = listOf(
     databaseModule,
     dataModule,
     domainModule,
+    uiModule,
 )
