@@ -11,6 +11,9 @@ import kotlinx.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+/**
+ * Tests de [CharacterRepositoryImpl]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class CharacterRepositoryImplTest {
 
     private val dataSource = FakeCharacterRemoteDataSource()

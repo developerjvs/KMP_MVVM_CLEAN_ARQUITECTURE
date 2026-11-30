@@ -12,6 +12,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
+/**
+ * Tests de `toAppError()` y `safeCall` (ErrorMapper.kt). Las respuestas HTTP de error las simula un `MockEngine` de Ktor.
+ */
 class ErrorMapperTest {
 
     private fun apiRespondingWith(status: HttpStatusCode) =

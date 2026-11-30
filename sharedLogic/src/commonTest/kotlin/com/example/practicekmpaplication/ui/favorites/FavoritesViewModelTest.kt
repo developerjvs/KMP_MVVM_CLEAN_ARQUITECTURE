@@ -10,6 +10,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
+/**
+ * Tests de [FavoritesViewModel]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class FavoritesViewModelTest : MainDispatcherTest() {
 
     private val rick = testCharacter(id = 1)

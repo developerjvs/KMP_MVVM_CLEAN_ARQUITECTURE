@@ -1,35 +1,52 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Rick and Morty · Plantilla KMP
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Plantilla **didáctica** de Kotlin Multiplatform con Clean Architecture. Muestra los
+personajes de la [API de Rick and Morty](https://rickandmortyapi.com/), su detalle y
+permite guardar favoritos con el corazón (también se ven sin conexión).
 
-* [/sharedLogic](./sharedLogic/src) is for the code that will be shared between app targets in the project.
-  The most important subfolder is [commonMain](./sharedLogic/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+Cada carpeta tiene un `README.md` que explica su papel, y cada archivo un comentario
+KDoc al principio.
 
-* [/sharedUI](./sharedUI/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./sharedUI/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./sharedUI/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./sharedUI/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Tecnologías
 
-### Running the apps
+| Para qué | Librería |
+|---|---|
+| Código compartido Android / iOS | Kotlin Multiplatform |
+| Inyección de dependencias | Koin (DSL) |
+| Red | Ktor + kotlinx.serialization |
+| Base de datos | Room 3 (`androidx.room3`) con SQLite incluido |
+| Interfaz Android | Jetpack Compose + Material 3 |
+| Navegación | Navigation Compose con rutas tipadas |
+| Imágenes | Coil 3 |
+| Asincronía | Corrutinas y `Flow` |
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## Módulos
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+| Módulo | Contenido |
+|---|---|
+| [`sharedLogic`](sharedLogic) | Compartido: `data`, `domain`, `di` y los ViewModels de `ui` |
+| [`androidApp`](androidApp) | Android: pantallas Compose, navegación, tema y arranque de Koin |
+| [`iosApp`](iosApp) | iOS: proyecto Xcode con SwiftUI (la interfaz es una fase futura) |
+| [`sharedUI`](sharedUI) | Sin uso: solo serviría con interfaz compartida (ver su README) |
 
-### Running tests
+## Arquitectura
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+```
+androidApp / iosApp          sharedLogic
+┌───────────────┐   ┌──────────────────────────────────────────────────────┐
+│  Pantallas    │──▶│ ui (ViewModels) ──▶ domain (casos de uso) ◀── data   │
+│ Compose/Swift │   │                     modelos, interfaces    Ktor, Room│
+└───────────────┘   └──────────────────────────────────────────────────────┘
+```
 
-- Android tests: `./gradlew :sharedUI:testAndroidHostTest :sharedLogic:testAndroidHostTest`
-- iOS tests: `./gradlew :sharedLogic:iosSimulatorArm64Test`
+- **domain** es Kotlin puro y no depende de nadie.
+- **data** implementa los repositorios de `domain` (`CharacterRepositoryImpl`…).
+- **ui** usa solo casos de uso y expone un `StateFlow<UiState>` por pantalla.
+- **di** une cada interfaz con su implementación (`…Impl`) con Koin.
+- Los errores viajan como `AppResult` / `AppError`; las excepciones no salen de `data`.
 
----
+## Ejecutar
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+- App Android: `./gradlew :androidApp:installDebug` (o Run en Android Studio).
+- Tests: `./gradlew :sharedLogic:testAndroidHostTest`.
+- iOS: abrir `iosApp` en Xcode (necesita un Mac).

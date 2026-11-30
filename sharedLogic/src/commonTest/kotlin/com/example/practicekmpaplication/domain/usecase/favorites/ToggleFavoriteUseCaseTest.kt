@@ -7,6 +7,9 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+/**
+ * Tests de [ToggleFavoriteUseCase]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class ToggleFavoriteUseCaseTest {
 
     private val repository = FakeFavoriteRepository()

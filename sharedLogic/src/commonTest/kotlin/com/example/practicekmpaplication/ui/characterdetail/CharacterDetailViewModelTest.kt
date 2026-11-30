@@ -13,6 +13,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
+/**
+ * Tests de [CharacterDetailViewModel]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class CharacterDetailViewModelTest : MainDispatcherTest() {
 
     private val rick = testCharacter(id = 1)

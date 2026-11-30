@@ -13,6 +13,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
+/**
+ * Tests de [CharacterListViewModel]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class CharacterListViewModelTest : MainDispatcherTest() {
 
     private val characterRepository = FakeCharacterRepository()

@@ -11,6 +11,9 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+/**
+ * Tests de [CharacterApiImpl]. Un `MockEngine` de Ktor responde con JSON de ejemplo, sin red.
+ */
 class CharacterApiImplTest {
 
     private val jsonHeaders = headersOf(HttpHeaders.ContentType, "application/json")

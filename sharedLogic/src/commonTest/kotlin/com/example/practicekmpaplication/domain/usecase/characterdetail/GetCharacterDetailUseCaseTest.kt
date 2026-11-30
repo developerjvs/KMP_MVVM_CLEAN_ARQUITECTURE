@@ -9,6 +9,9 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+/**
+ * Tests de [GetCharacterDetailUseCase]. Usa fakes (ver `fake/`) en lugar de dependencias reales.
+ */
 class GetCharacterDetailUseCaseTest {
 
     private val characterRepository = FakeCharacterRepository()
