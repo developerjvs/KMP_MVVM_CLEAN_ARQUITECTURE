@@ -1,5 +1,6 @@
 package com.example.practicekmpaplication.data.mapper
 
+import androidx.sqlite.SQLiteException
 import com.example.practicekmpaplication.domain.model.AppError
 import com.example.practicekmpaplication.domain.model.AppResult
 import io.ktor.client.plugins.ResponseException
@@ -13,6 +14,7 @@ import kotlin.coroutines.cancellation.CancellationException
  * - Errores de conexión (`IOException`, incluye el timeout de Ktor) → [AppError.Network]
  * - Respuesta 404 → [AppError.NotFound]
  * - Otra respuesta HTTP de error → [AppError.Http]
+ * - Error de SQLite (Room) → [AppError.Database]
  * - Cualquier otra cosa → [AppError.Unknown]
  *
  * Nota: en iOS, el engine Darwin lanza sus propias excepciones de red, que hoy
@@ -24,6 +26,7 @@ fun Throwable.toAppError(): AppError = when (this) {
         else -> AppError.Http(response.status.value)
     }
     is IOException -> AppError.Network
+    is SQLiteException -> AppError.Database
     else -> AppError.Unknown(this)
 }
 
