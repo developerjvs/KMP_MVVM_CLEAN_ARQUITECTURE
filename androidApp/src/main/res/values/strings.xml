@@ -1,3 +1,35 @@
 <resources>
-    <string name="app_name">PracticeKMPAplication</string>
+    <string name="app_name">Rick and Morty</string>
+
+    <!-- Navegación -->
+    <string name="tab_characters">Personajes</string>
+    <string name="tab_favorites">Favoritos</string>
+    <string name="action_back">Volver</string>
+
+    <!-- Lista y favoritos -->
+    <string name="characters_title">Personajes</string>
+    <string name="favorites_title">Favoritos</string>
+    <string name="favorites_empty">Aún no tienes favoritos.\nPulsa el corazón de un personaje para guardarlo.</string>
+    <string name="action_add_favorite">Añadir a favoritos</string>
+    <string name="action_remove_favorite">Quitar de favoritos</string>
+    <string name="action_retry">Reintentar</string>
+
+    <!-- Detalle -->
+    <string name="detail_status">Estado</string>
+    <string name="detail_species">Especie</string>
+    <string name="detail_gender">Género</string>
+    <string name="detail_origin">Origen</string>
+    <string name="detail_location">Última ubicación</string>
+
+    <!-- Estado vital -->
+    <string name="status_alive">Vivo</string>
+    <string name="status_dead">Muerto</string>
+    <string name="status_unknown">Desconocido</string>
+
+    <!-- Errores (AppError) -->
+    <string name="error_network">No hay conexión. Comprueba tu red e inténtalo de nuevo.</string>
+    <string name="error_not_found">No se ha encontrado el personaje.</string>
+    <string name="error_http">El servidor respondió con un error (%1$d).</string>
+    <string name="error_database">No se ha podido guardar en el dispositivo.</string>
+    <string name="error_unknown">Ha ocurrido un error inesperado.</string>
 </resources>
