@@ -1,8 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// androidApp: la aplicación Android. Contiene la interfaz (Jetpack Compose) y arranca Koin.
+// La lógica (data, domain, ViewModels) viene de :sharedLogic.
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization) // rutas de navegación tipadas con @Serializable
 }
 
 kotlin {
@@ -11,12 +14,24 @@ kotlin {
     }
 }
 dependencies {
-    implementation(project(":sharedUI"))
+    implementation(project(":sharedLogic"))
+    // :sharedUI no se usa: solo haría falta con interfaz compartida (ver sharedUI/README.md).
 
     implementation(libs.androidx.activity.compose)
 
-    implementation(libs.compose.uiToolingPreview)
-    debugImplementation(libs.compose.uiTooling)
+    // Jetpack Compose (las versiones las fija el BOM)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.uiToolingPreview)
+    debugImplementation(libs.androidx.compose.uiTooling)
+
+    implementation(libs.androidx.lifecycle.runtimeCompose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.koin.androidxCompose)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }
 
 android {
